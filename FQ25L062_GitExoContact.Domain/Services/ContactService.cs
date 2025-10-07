@@ -34,6 +34,7 @@ namespace FQ25L062_GitExoContact.Domain.Services
             if (contact is null)
                 return ICqsResult.Failure("Contact Not Found");
 
+            _contacts.Remove(contact);
             return ICqsResult.Success();
         }
     }

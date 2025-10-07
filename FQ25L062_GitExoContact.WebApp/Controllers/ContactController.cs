@@ -48,5 +48,14 @@ namespace FQ25L062_GitExoContact.WebApp.Controllers
 
             return RedirectToAction("Index");
         }
+                
+        public IActionResult Delete(int id)
+        {
+            if (!HttpContext.Session.Keys.Contains("UserId"))
+                return RedirectToAction("Login", "Auth");
+
+            _contactRepository.Execute(new DeleteContactCommand(id, HttpContext.Session.GetInt32("UserId")!.Value));
+            return RedirectToAction("Index");
+        }
     }
 }
