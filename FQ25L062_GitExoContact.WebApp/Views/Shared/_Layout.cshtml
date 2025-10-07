@@ -1,4 +1,10 @@
-﻿<!DOCTYPE html>
+﻿@inject IHttpContextAccessor httpContextAccessor 
+
+@{
+    ISession? session = httpContextAccessor.HttpContext?.Session;
+}
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8" />
@@ -35,6 +41,10 @@
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+            @if(session is not null && session.Keys.Contains("UserId"))
+            {
+                <p>UserId : @session.GetInt32("UserId")</p>
+            }
             @RenderBody()
         </main>
     </div>

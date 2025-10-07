@@ -15,6 +15,7 @@ builder.Services.AddSession(o =>
 });
 
 //Enregistrement des Fake Service
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<IList<Contact>>(sp => new List<Contact>()
 {
     new Contact(1, "Doe", "John", "john.doe@test.be"),
