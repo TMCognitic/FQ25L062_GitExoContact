@@ -6,6 +6,13 @@
 
 <h1>Register</h1>
 
+@if(ViewBag.Message is not null)
+{
+    <div class="text-warning">
+        <p>@ViewBag.Message</p>
+    </div>
+}
+
 <hr />
 <div class="row">
     <div class="col-md-4">
