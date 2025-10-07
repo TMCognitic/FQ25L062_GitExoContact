@@ -42,7 +42,7 @@ namespace FQ25L062_GitExoContact.WebApp.Controllers
 
             HttpContext.Session.SetInt32("UserId", queryResult.Content!.Id);
 
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "Contact");
         }
 
         public IActionResult Register()
