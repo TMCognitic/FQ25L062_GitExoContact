@@ -28,7 +28,7 @@ namespace FQ25L062_GitExoContact.WebApp.Controllers
         [HttpPost]
         public IActionResult Register(RegisterForm form)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
                 return View(form);
             }
