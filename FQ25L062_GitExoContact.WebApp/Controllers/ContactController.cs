@@ -1,4 +1,7 @@
-﻿using FQ25L062_GitExoContact.Domain.Commands;
+﻿using BStorm.Tools.CommandQuerySeparation.Results;
+using FQ25L062_GitExoContact.Domain.Commands;
+using FQ25L062_GitExoContact.Domain.Entities;
+using FQ25L062_GitExoContact.Domain.Queries;
 using FQ25L062_GitExoContact.Domain.Repositories;
 using FQ25L062_GitExoContact.WebApp.Models.Forms;
 using Microsoft.AspNetCore.Mvc;
@@ -19,8 +22,9 @@ namespace FQ25L062_GitExoContact.WebApp.Controllers
             if (!HttpContext.Session.Keys.Contains("UserId"))
                 return RedirectToAction("Login", "Auth");
 
-            return RedirectToAction("Create");
-            //return View();
+            ICqsResult<IEnumerable<Contact>> queryResult = _contactRepository.Execute(new ContactsQuery(HttpContext.Session.GetInt32("UserId")!.Value));
+
+            return View(queryResult.Content);
         }
 
         public IActionResult Create()
