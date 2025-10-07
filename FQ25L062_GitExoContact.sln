@@ -3,9 +3,35 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36518.9 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01 Domain", "01 Domain", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "02 WebApp", "02 WebApp", "{63F2245F-F87A-41BE-8B88-E6D7390017D9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FQ25L062_GitExoContact.Domain", "FQ25L062_GitExoContact.Domain\FQ25L062_GitExoContact.Domain.csproj", "{C4EA9CF9-0B04-4DBA-8545-16369C3BEB24}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FQ25L062_GitExoContact.WebApp", "FQ25L062_GitExoContact.WebApp\FQ25L062_GitExoContact.WebApp.csproj", "{DF94552A-C95A-49EB-99A7-CD19C9103168}"
+EndProject
 Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C4EA9CF9-0B04-4DBA-8545-16369C3BEB24}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C4EA9CF9-0B04-4DBA-8545-16369C3BEB24}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C4EA9CF9-0B04-4DBA-8545-16369C3BEB24}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C4EA9CF9-0B04-4DBA-8545-16369C3BEB24}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DF94552A-C95A-49EB-99A7-CD19C9103168}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF94552A-C95A-49EB-99A7-CD19C9103168}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF94552A-C95A-49EB-99A7-CD19C9103168}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF94552A-C95A-49EB-99A7-CD19C9103168}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C4EA9CF9-0B04-4DBA-8545-16369C3BEB24} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{DF94552A-C95A-49EB-99A7-CD19C9103168} = {63F2245F-F87A-41BE-8B88-E6D7390017D9}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {7080DCEC-3D62-424A-819B-6F5F87CD7BA5}
