@@ -1,6 +1,7 @@
 ﻿using BStorm.Tools.CommandQuerySeparation.Results;
 using FQ25L062_GitExoContact.Domain.Commands;
 using FQ25L062_GitExoContact.Domain.Entities;
+using FQ25L062_GitExoContact.Domain.Queries;
 using FQ25L062_GitExoContact.Domain.Repositories;
 
 namespace FQ25L062_GitExoContact.Domain.Services
@@ -19,6 +20,11 @@ namespace FQ25L062_GitExoContact.Domain.Services
             int newId = _contacts.Count == 0 ? 1 : _contacts.Max(c => c.Id) + 1;
             _contacts.Add(new Contact(newId, command.Nom, command.Prenom, command.Email, command.UserId));
             return ICqsResult.Success();
+        }
+
+        public ICqsResult<IEnumerable<Contact>> Execute(ContactsQuery query)
+        {
+            return ICqsResult<IEnumerable<Contact>>.Success(_contacts.Where(c => c.UserId == query.UserId).ToArray());
         }
     }
 }
