@@ -1,4 +1,6 @@
 using FQ25L062_GitExoContact.Domain.Entities;
+using FQ25L062_GitExoContact.Domain.Repositories;
+using FQ25L062_GitExoContact.Domain.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +18,8 @@ builder.Services.AddSingleton<IList<User>>(sp => new List<User>()
 {
     new User(1, "thierry.morre@cognitic.be", "Test1234=")
 });
+
+builder.Services.AddScoped<IAuthRepository, AuthService>();
 
 var app = builder.Build();
 
