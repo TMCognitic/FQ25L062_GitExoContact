@@ -1,7 +1,16 @@
+using FQ25L062_GitExoContact.Domain.Entities;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+//Enregistrement du Fake Service
+builder.Services.AddSingleton<IList<Contact>>(sp => new List<Contact>()
+{
+    new Contact(1, "Doe", "John", "john.doe@test.be"),
+    new Contact(2, "Doe", "Jane", "jane.doe@test.be"),
+    new Contact(3, "Smith", "John", "john.smith@test.be")
+});
 
 var app = builder.Build();
 
