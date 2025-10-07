@@ -8,6 +8,7 @@ namespace FQ25L062_GitExoContact.Domain.Repositories
 {
     public interface IContactRepository : 
         ICommandHandler<CreateContactCommand>,
+        ICommandHandler<DeleteContactCommand>,
         IQueryHandler<ContactsQuery, IEnumerable<Contact>>
     {
     }

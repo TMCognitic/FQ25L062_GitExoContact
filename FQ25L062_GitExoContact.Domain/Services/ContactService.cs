@@ -26,5 +26,15 @@ namespace FQ25L062_GitExoContact.Domain.Services
         {
             return ICqsResult<IEnumerable<Contact>>.Success(_contacts.Where(c => c.UserId == query.UserId).ToArray());
         }
+
+        public ICqsResult Execute(DeleteContactCommand command)
+        {
+            Contact? contact = _contacts.SingleOrDefault(c => c.Id == command.Id && c.UserId == command.UserId);
+
+            if (contact is null)
+                return ICqsResult.Failure("Contact Not Found");
+
+            return ICqsResult.Success();
+        }
     }
 }
