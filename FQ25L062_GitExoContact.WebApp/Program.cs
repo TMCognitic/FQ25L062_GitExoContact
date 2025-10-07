@@ -18,9 +18,9 @@ builder.Services.AddSession(o =>
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<IList<Contact>>(sp => new List<Contact>()
 {
-    new Contact(1, "Doe", "John", "john.doe@test.be"),
-    new Contact(2, "Doe", "Jane", "jane.doe@test.be"),
-    new Contact(3, "Smith", "John", "john.smith@test.be")
+    new Contact(1, "Doe", "John", "john.doe@test.be", 1),
+    new Contact(2, "Doe", "Jane", "jane.doe@test.be", 1),
+    new Contact(3, "Smith", "John", "john.smith@test.be", 1)
 });
 
 builder.Services.AddSingleton<IList<User>>(sp => new List<User>()
