@@ -29,6 +29,7 @@ builder.Services.AddSingleton<IList<User>>(sp => new List<User>()
 });
 
 builder.Services.AddScoped<IAuthRepository, AuthService>();
+builder.Services.AddScoped<IContactRepository, ContactService>();
 
 var app = builder.Build();
 
