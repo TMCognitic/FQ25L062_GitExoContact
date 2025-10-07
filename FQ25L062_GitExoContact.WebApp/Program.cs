@@ -12,6 +12,11 @@ builder.Services.AddSingleton<IList<Contact>>(sp => new List<Contact>()
     new Contact(3, "Smith", "John", "john.smith@test.be")
 });
 
+builder.Services.AddSingleton<IList<User>>(sp => new List<User>()
+{
+    new User(1, "thierry.morre@cognitic.be", "Test1234=")
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
