@@ -6,7 +6,15 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-//Enregistrement du Fake Service
+//Ajout des services de sessions
+builder.Services.AddMemoryCache();
+builder.Services.AddSession(o =>
+{
+    o.Cookie.Name = "FQ25L062_GitExoContact.Session";
+    o.Cookie.HttpOnly = true;
+});
+
+//Enregistrement des Fake Service
 builder.Services.AddSingleton<IList<Contact>>(sp => new List<Contact>()
 {
     new Contact(1, "Doe", "John", "john.doe@test.be"),
@@ -33,6 +41,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+//Activation de la gestion des sessions
+app.UseSession();
 
 app.UseRouting();
 
